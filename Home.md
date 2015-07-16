@@ -1266,19 +1266,31 @@ Custom implementations of ports are supported by allowing dynamic libraries to b
 
 To be successfully loaded, a library only needs to export a single C style construction routine for each type of port it implements, of the form:
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: cpp; gutter: false"><![CDATA[extern &quot;C&quot; DataPort* new_PORTNAMEPort(std::string Name, std::string File, const Json::Value Overrides);]]></script></div>
-
-</div>
+```c
+DataPort* new_PORTNAMEPort(std::string Name, std::string File, const Json::Value Overrides);
+```
 
 PORTNAME in the example above is the name used as "Type" in the port configuration. It must return a pointer to a new heap allocated instance of a descendant of C++ class DataPort. The declaration of DataPort is included here for context. The whole class hierarchy for DataPort from the public header files (include directory in the opendatacon repository) is needed in practice.
 
-<div class="code panel pdl" style="border-width: 1px;">
+```C++
+class DataPort: public IOHandler, public ConfigParser
+{
+    public: 
+        DataPort(std::string aName, std::string aConfFilename, const Json::Value aConfOverrides):
+                IOHandler(aName),
+                ConfigParser(aConfFilename, aConfOverrides),
+                pConf(nullptr)
+        {};
 
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: cpp; gutter: false"><![CDATA[class DataPort: public IOHandler, public ConfigParser { public: DataPort(std::string aName, std::string aConfFilename, const Json::Value aConfOverrides): IOHandler(aName), ConfigParser(aConfFilename, aConfOverrides), pConf(nullptr) {}; virtual void Enable()=0; virtual void Disable()=0; virtual void BuildOrRebuild(asiodnp3::DNP3Manager&amp; DNP3Mgr, openpal::LogFilters&amp; LOG_LEVEL)=0; virtual void ProcessElements(const Json::Value&amp; JSONRoot)=0; virtual const Json::Value GetStatistics() const { return Json::Value(); }; virtual const Json::Value GetCurrentState() const { return Json::Value(); }; protected: std::unique_ptr&lt;DataPortConf&gt; pConf; };]]></script></div>
-
-</div>
+        virtual void Enable()=0; virtual void Disable()=0;
+        virtual void BuildOrRebuild(asiodnp3::DNP3Manager&amp; DNP3Mgr, openpal::LogFilters& LOG_LEVEL)=0;
+        virtual void ProcessElements(const Json::Value&amp; JSONRoot)=0;
+        virtual const Json::Value GetStatistics() const { return Json::Value(); };
+        virtual const Json::Value GetCurrentState() const { return Json::Value(); };
+    protected:
+        std::unique_ptr&lt;DataPortConf&gt; pConf;
+};
+```
 
 ### Transform
 
