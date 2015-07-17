@@ -70,11 +70,39 @@ For details on JSON syntax, see the handy diagrams at [json.org](http://json.org
 
 Starting with an example configuration:
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: java; gutter: false"><![CDATA[{ &quot;LogName&quot; : &quot;ODC_Log&quot;, &quot;LogFileSizekB&quot; : 50000, &quot;NumLogFiles&quot;: 1, &quot;LOG_LEVEL&quot;: &quot;NORMAL&quot;, &quot;Ports&quot; : [ { &quot;Name&quot; : &quot;InPort_23&quot;, &quot;Type&quot; : &quot;DNP3Master&quot;, &quot;Library&quot; : &quot;DNP3Port&quot;, &quot;ConfFilename&quot; : &quot;DMCDNP3_Master.conf&quot;, &quot;ConfOverrides&quot; : { &quot;IP&quot; : &quot;172.24.128.23&quot;, &quot;Port&quot; : 20000, &quot;MasterAddr&quot; : 0, &quot;OutstationAddr&quot; : 1} }, { &quot;Name&quot; : &quot;OutPort_23&quot;, &quot;Type&quot; : &quot;DNP3Outstation&quot;, &quot;Library&quot; : &quot;DNP3Port&quot;, &quot;ConfFilename&quot; : &quot;DMCDNP3_Outstation.conf&quot;, &quot;ConfOverrides&quot; : { &quot;IP&quot; : &quot;0.0.0.0&quot;, &quot;Port&quot; : 20000, &quot;MasterAddr&quot; : 0, &quot;OutstationAddr&quot; : 23} } ], &quot;Connectors&quot; : [ { &quot;Name&quot; : &quot;DMC_Connector&quot;, &quot;ConfFilename&quot; : &quot;DMCConnector.conf&quot; } ] }]]></script></div>
-
-</div>
+```json
+{
+    "LogName" :   "ODC_Log",
+    "LogFileSizekB"   : 50000,
+    "NumLogFiles":    1,
+    "LOG_LEVEL":  "NORMAL",
+     
+    "Ports" :
+    [
+        {
+            "Name" : "InPort_23",
+            "Type" : "DNP3Master",
+            "Library" : "DNP3Port",
+            "ConfFilename" : "DMCDNP3_Master.conf",
+            "ConfOverrides" : { "IP" : "172.24.128.23", "Port" : 20000, "MasterAddr" : 0, "OutstationAddr" : 1}
+        },
+        {
+            "Name" : "OutPort_23",
+            "Type" : "DNP3Outstation",
+            "Library" : "DNP3Port",
+            "ConfFilename" : "DMCDNP3_Outstation.conf",
+            "ConfOverrides" : { "IP" : "0.0.0.0", "Port" : 20000, "MasterAddr" : 0, "OutstationAddr" : 23}
+        }
+    ],
+    "Connectors" :
+    [
+        {
+            "Name" : "DMC_Connector",
+            "ConfFilename" : "DMCConnector.conf"
+        }
+    ]
+}
+```
 
 The main config consists of global settings, a list of ports, a list of connectors and a list of any plugins. The global attributes are discussed in this section, and the hierarchical configuration of ports, connectors and plug-ins are discussed in following sections.
 
