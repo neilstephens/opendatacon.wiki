@@ -1295,7 +1295,7 @@ Custom implementations of ports are supported by allowing dynamic libraries to b
 To be successfully loaded, a library only needs to export a single C style construction routine for each type of port it implements, of the form:
 
 ```c
-DataPort* new_PORTNAMEPort(std::string Name, std::string File, const Json::Value Overrides);
+extern "C" DataPort* new_PORTNAMEPort(std::string Name, std::string File, const Json::Value Overrides);
 ```
 
 PORTNAME in the example above is the name used as "Type" in the port configuration. It must return a pointer to a new heap allocated instance of a descendant of C++ class DataPort. The declaration of DataPort is included here for context. The whole class hierarchy for DataPort from the public header files (include directory in the opendatacon repository) is needed in practice.
@@ -1324,17 +1324,3 @@ class DataPort: public IOHandler, public ConfigParser
 
 ### User interface
 
-<div id="labels-section" class="pageSection group">
-
-<div class="labels-section-content content-column" entityid="223543304" entitytype="page">
-
-<div class="labels-content">
-
-*   No labels
-*   [<span class="icon icon-edit">Edit Labels</span>](# "Edit Labels")
-
-</div>
-
-</div>
-
-</div>
